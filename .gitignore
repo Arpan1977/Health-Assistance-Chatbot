@@ -1,0 +1,19 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Runtime data (keep local only)
+data/*.json
+!data/reset-tokens.json
+!data/users.json
+
+# Logs
+npm-debug.log*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db

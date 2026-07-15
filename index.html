@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="authScreen" class="auth-screen">
+      <div class="auth-card">
+        <div class="brand-badge">Health AI</div>
+        <h1>Welcome back</h1>
+        <p class="auth-subtitle">Sign in securely to explore health topics, symptoms, precautions, prevention, and treatment guidance.</p>
+
+        <button id="googleBtn" class="auth-btn google-btn" type="button">Continue with Google</button>
+
+        <div class="divider"><span>or</span></div>
+
+        <div class="auth-tabs">
+          <button id="showLoginBtn" class="auth-tab active" type="button">Login</button>
+          <button id="showRegisterBtn" class="auth-tab" type="button">Register</button>
+          <button id="showResetBtn" class="auth-tab" type="button">Reset</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label for="loginEmailInput">Email address</label>
+          <input id="loginEmailInput" type="email" placeholder="you@example.com" autocomplete="username" required />
+          <label for="loginPasswordInput">Password</label>
+          <input id="loginPasswordInput" type="password" placeholder="••••••••" autocomplete="current-password" required />
+          <button type="submit" class="auth-btn">Login</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label for="registerEmailInput">Email address</label>
+          <input id="registerEmailInput" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <label for="registerPasswordInput">Password</label>
+          <input id="registerPasswordInput" type="password" placeholder="Create password" autocomplete="new-password" required />
+          <label for="registerConfirmPasswordInput">Confirm password</label>
+          <input id="registerConfirmPasswordInput" type="password" placeholder="Confirm password" autocomplete="new-password" required />
+          <label for="profileAgeInput">Age</label>
+          <input id="profileAgeInput" type="number" placeholder="Age" min="1" />
+          <label for="profileGenderInput">Gender</label>
+          <select id="profileGenderInput">
+            <option value="">Choose gender</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+          </select>
+          <label for="profileWeightInput">Weight (kg)</label>
+          <input id="profileWeightInput" type="number" placeholder="e.g. 70" min="1" step="0.1" />
+          <label for="profileHeightInput">Height (cm)</label>
+          <input id="profileHeightInput" type="number" placeholder="e.g. 170" min="1" step="0.1" />
+          <label for="profileAllergiesInput">Allergies</label>
+          <input id="profileAllergiesInput" type="text" placeholder="e.g. pollen, nuts" />
+          <label for="profileChronicInput">Chronic conditions</label>
+          <input id="profileChronicInput" type="text" placeholder="e.g. asthma, hypertension" />
+          <button type="submit" class="auth-btn">Create account</button>
+        </form>
+
+        <form id="resetRequestForm" class="auth-form hidden">
+          <label for="resetEmailInput">Email address</label>
+          <input id="resetEmailInput" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <button type="submit" class="auth-btn">Request reset token</button>
+        </form>
+
+        <form id="resetPasswordForm" class="auth-form hidden">
+          <label for="resetTokenInput">Reset token</label>
+          <input id="resetTokenInput" type="text" placeholder="Enter token" autocomplete="one-time-code" required />
+          <label for="resetNewPasswordInput">New password</label>
+          <input id="resetNewPasswordInput" type="password" placeholder="New password" autocomplete="new-password" required />
+          <label for="resetConfirmPasswordInput">Confirm password</label>
+          <input id="resetConfirmPasswordInput" type="password" placeholder="Confirm password" autocomplete="new-password" required />
+          <button type="submit" class="auth-btn">Reset password</button>
+        </form>
+
+        <div class="divider"><span>or</span></div>
+
+        <div class="phone-signin">
+          <label for="phoneInput">Nepali phone number</label>
+          <div class="phone-row">
+            <input id="phoneInput" type="tel" placeholder="98XXXXXXXX" autocomplete="tel" />
+            <button id="otpButton" type="button">Get OTP</button>
+          </div>
+        </div>
+
+        <div id="otpSection" class="otp-section hidden">
+          <label for="otpInput">Enter OTP</label>
+          <input id="otpInput" type="text" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
+          <button id="verifyButton" type="button">Verify OTP</button>
+          <p class="hint">Demo OTP: 123456</p>
+        </div>
+
+        <div id="authMessage" class="auth-message" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <main id="appShell" class="app-shell hidden">
+      <div class="app-grid">
+        <aside class="conversations-panel">
+          <div class="conversations-header">
+            <h3>Conversations</h3>
+            <button id="newChatBtn" class="auth-btn">New Chat</button>
+          </div>
+          <ul id="conversationList" class="conversation-list"></ul>
+        </aside>
+
+        <section class="chat-card">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Wellness support</p>
+            <h1>Health AI Assistant</h1>
+          </div>
+          <div class="header-badges">
+            <span class="status-pill">Secure</span>
+            <div class="profile">
+              <div id="userAvatar" class="user-avatar">G</div>
+              <div class="profile-meta">
+                <div id="userBadge" class="status-pill alt">Guest</div>
+                <div id="userDetails" class="user-details"></div>
+                <button id="logoutBtn" class="logout-link">Logout</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div id="chatMessages" class="messages" aria-live="polite"></div>
+        <div id="typingIndicator" class="typing-indicator hidden" aria-live="polite">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+
+        <form id="chatForm" class="composer">
+          <input
+            id="messageInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Try: fever, cold, asthma, diabetes, cancer, stroke, HIV, pregnancy"
+            required
+          />
+          <button type="submit">Send</button>
+        </form>
+        <form id="symptomForm" class="auth-form" style="margin:12px 18px 0; gap:8px;">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="symptomInput" type="text" placeholder="Primary symptom (e.g. headache)" style="flex:2" />
+            <input id="durationInput" type="text" placeholder="Duration (e.g. since yesterday)" style="flex:1" />
+            <select id="severityInput" style="flex:1">
+              <option value="">Severity</option>
+              <option value="mild">Mild</option>
+              <option value="moderate">Moderate</option>
+              <option value="severe">Severe</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="ageInput" type="number" placeholder="Age" style="width:100px" min="0" />
+            <input id="conditionsInput" type="text" placeholder="Existing conditions (comma separated)" style="flex:1" />
+            <select id="pregnancyInput" style="width:140px">
+              <option value="unknown">Pregnancy?</option>
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+              <option value="n/a">N/A</option>
+            </select>
+            <button id="useStructuredBtn" class="auth-btn" type="button" style="min-width:120px">Use structured data</button>
+          </div>
+        </form>
+        <div class="chat-actions" style="display:flex;gap:8px;padding:12px 20px 20px;">
+          <button id="clearHistory" class="auth-btn" style="background:#ffe4e6;color:#7f1d1d;">Clear History</button>
+          <button id="exportHistory" class="auth-btn" style="background:linear-gradient(90deg,#60a5fa,#34d399);color:white;">Export Chat</button>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <!-- Firebase compatibility SDKs (optional) -->
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-auth-compat.js"></script>
+
+    <script>
+      // dynamically load firebase-config.js if present and initialize
+      (async function(){
+        try{
+          const res = await fetch('firebase-config.js', {method:'GET'});
+          if(res.ok){
+            const s = document.createElement('script'); s.src = 'firebase-config.js'; document.head.appendChild(s);
+            s.onload = ()=>{ if(window.FIREBASE_CONFIG && window.firebase){ try{ firebase.initializeApp(window.FIREBASE_CONFIG); console.log('Firebase initialized'); }catch(e){console.error(e);} } };
+          }
+        }catch(e){ /* no config found */ }
+      })();
+      // dynamically load ai-config.js if present (optional)
+      (async function(){
+        try{
+          const res = await fetch('ai-config.js', {method:'GET'});
+          if(res.ok){
+            const s = document.createElement('script'); s.src = 'ai-config.js'; document.head.appendChild(s);
+            s.onload = ()=>{ if(window.AI_CONFIG) console.log('AI config loaded'); };
+          }
+        }catch(e){ /* no ai config */ }
+      })();
+    </script>
+
+    <script src="app.js"></script>
+  </body>
+</html>

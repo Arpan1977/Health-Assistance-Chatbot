@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": "u_1784123579312",
+      "email": "test@example.com",
+      "passwordHash": "$2a$10$kAXCLUmQwHHW2L4yDobgpOPdiz.re5eD6AKEeQophY1VsF/ycwggS",
+      "profile": {
+        "age": "30",
+        "gender": "female",
+        "weight": "60",
+        "height": "160",
+        "allergies": "",
+        "chronicConditions": ""
+      },
+      "createdAt": 1784123579312
+    }
+  ]
+}
